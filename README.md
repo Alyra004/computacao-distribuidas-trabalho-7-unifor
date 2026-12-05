@@ -1,45 +1,45 @@
-# Unstructured P2P Search Simulator
+# Simulador de Busca P2P Não Estruturada
 
-Threaded C# (.NET 8) implementation of **Flooding** and **Random Walk** search algorithms over unstructured peer-to-peer networks, complete with topology validation, hop-by-hop reverse-path replies, CLI/benchmark modes, and a real-time animated Web UI.
+Implementação em C# (.NET 8) com threads dos algoritmos de busca **Flooding** e **Random Walk** em redes peer-to-peer não estruturadas, incluindo validação de topologia, respostas pelo caminho reverso salto a salto, modos CLI/benchmark e uma Web UI animada em tempo real.
 
-## Prerequisites
+## Pré-requisitos
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
-## Running Tests
+## Executando os Testes
 
 ```bash
 dotnet test
 ```
 
-## Running the Live Web UI (Animated Graph + Comparison Chart)
+## Executando a Web UI ao Vivo (Grafo Animado + Gráfico Comparativo)
 
 ```bash
 dotnet run --project src/P2PSearch.App
 ```
 
-Open `http://localhost:5050` in your browser to:
-- Load or paste/upload `.cfg`, `.json`, or `.yaml` topologies (and see validation errors on invalid topologies such as `invalid-partitioned.cfg`).
-- Click any node on the canvas to toggle it **Online / Offline** in real time.
-- Run **Flooding** or **Random Walk** searches with live animated query/reply packets and step-by-step event tracing.
-- Compare **Flooding vs. Random Walk** across multiple trials to visualize non-determinism and message counts.
+Abra `http://localhost:5050` no seu navegador para:
+- Carregar, colar ou enviar topologias `.cfg`, `.json` ou `.yaml` (e visualizar erros de validação em topologias inválidas como `invalid-partitioned.cfg`).
+- Clicar em qualquer nó no canvas para alternar seu estado entre **Online / Offline** em tempo real.
+- Executar buscas **Flooding** ou **Random Walk** com pacotes de consulta/resposta animados ao vivo e rastreamento de eventos passo a passo.
+- Comparar **Flooding vs. Random Walk** em múltiplas execuções para visualizar o não determinismo e a contagem de mensagens.
 
-## CLI Mode
+## Modo CLI
 
 ```bash
 dotnet run --project src/P2PSearch.App -- cli topologies/small-12.cfg n1 r19 6 flooding --trace
 dotnet run --project src/P2PSearch.App -- cli topologies/small-12.cfg n1 r19 6 random_walk --runs 5
 ```
 
-## Benchmark Mode (Tables & CSV for Slides)
+## Modo Benchmark (Tabelas e CSV para Slides)
 
 ```bash
 dotnet run --project src/P2PSearch.App -- benchmark --trials 20 --output benchmark-results.csv
 ```
 
-## Topology Rules Verified on Load
+## Regras de Topologia Verificadas no Carregamento
 
-1. **Full connectivity**: Every node must be reachable from every other node (no partitions/islands).
-2. **Neighbor bounds**: Every node's neighbor count must be within `[min_neighbors, max_neighbors]`.
-3. **Non-empty resources**: Every node must own at least one resource.
-4. **No self-loops**: No edge may connect a node to itself.
+1. **Conectividade total**: Todo nó deve ser alcançável a partir de qualquer outro nó (sem partições ou ilhas).
+2. **Limites de vizinhos**: A quantidade de vizinhos de cada nó deve estar dentro de `[min_neighbors, max_neighbors]`.
+3. **Recursos não vazios**: Todo nó deve possuir pelo menos um recurso.
+4. **Sem auto-laços**: Nenhuma aresta pode conectar um nó a si mesmo.

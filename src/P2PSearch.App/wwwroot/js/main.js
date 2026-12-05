@@ -169,7 +169,7 @@ function handleRunSearch() {
   switchTab("trace");
   networkCanvas.resetVisuals();
   inspector.clearLog();
-  inspector.reset("Running");
+  inspector.reset("Buscando");
   setSearchBusy(true);
 
   const hopDelayMs = Number(dom.hopDelayInput.value) || 0;
@@ -218,7 +218,7 @@ async function handleCompare() {
 
   switchTab("compare");
   dom.compareBtn.disabled = true;
-  comparisonChart.setPending("Running trials...");
+  comparisonChart.setPending("Executando testes...");
 
   try {
     const data = await compareAlgorithms(
@@ -238,7 +238,7 @@ async function handleCompare() {
 function applyTopology(topology, resetLayout) {
   activeTopology = topology;
   dom.topologyBadge.textContent =
-    `${topology.numNodes} nodes · deg ${topology.minNeighbors}-${topology.maxNeighbors}`;
+    `${topology.numNodes} nós · grau ${topology.minNeighbors}-${topology.maxNeighbors}`;
 
   if (Array.from(dom.topologySelect.options).some(opt => opt.value === topology.name)) {
     dom.topologySelect.value = topology.name;
@@ -246,7 +246,7 @@ function applyTopology(topology, resetLayout) {
 
   networkCanvas.setTopology(topology, resetLayout);
   if (resetLayout) {
-    inspector.reset("Idle");
+    inspector.reset("Ocioso");
   }
 
   populateSearchSelectors(topology);

@@ -18,7 +18,7 @@ export class ComparisonChartView {
     table.className = "compare-table";
 
     const headRow = document.createElement("tr");
-    for (const label of ["Algorithm", "Avg Msgs", "Range", "Nodes", "Hit"]) {
+    for (const label of ["Algoritmo", "Média Msgs", "Faixa", "Nós", "Acerto"]) {
       const th = document.createElement("th");
       th.textContent = label;
       headRow.appendChild(th);
@@ -30,12 +30,12 @@ export class ComparisonChartView {
 
     const tbody = document.createElement("tbody");
     tbody.appendChild(this.buildStatsRow("Flooding", data.flooding));
-    tbody.appendChild(this.buildStatsRow(`Random Walk (${data.randomWalk.trials})`, data.randomWalk));
+    tbody.appendChild(this.buildStatsRow(`RandomWalk (${data.randomWalk.trials})`, data.randomWalk));
     table.appendChild(tbody);
 
     const trialsBlock = document.createElement("div");
     trialsBlock.className = "compare-trials";
-    trialsBlock.textContent = `Trials: [${data.randomWalk.messageCountsPerTrial.join(", ")}]`;
+    trialsBlock.textContent = `Execuções: [${data.randomWalk.messageCountsPerTrial.join(", ")}]`;
 
     this.summaryElement.replaceChildren(table, trialsBlock);
   }

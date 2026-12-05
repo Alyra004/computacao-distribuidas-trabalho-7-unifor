@@ -278,9 +278,9 @@ export class NetworkCanvasView {
       title,
       document.createTextNode(` · ${node.isOnline ? "ON" : "OFF"}`),
       document.createElement("br"),
-      document.createTextNode(`Resources: ${node.resources.join(", ")}`),
+      document.createTextNode(`Recursos: ${node.resources.join(", ")}`),
       document.createElement("br"),
-      document.createTextNode(`Neighbors (${node.neighbors.length}): ${node.neighbors.join(", ")}`)
+      document.createTextNode(`Vizinhos (${node.neighbors.length}): ${node.neighbors.join(", ")}`)
     );
 
     this.tooltip.style.left = `${point.x + 14}px`;

@@ -4,7 +4,7 @@ async function requestJson(url, options = {}) {
   if (!response.ok) {
     const message = Array.isArray(payload.errors)
       ? payload.errors.join("\n")
-      : (payload.error || "Request failed.");
+      : (payload.error || "Falha na requisição.");
     throw new Error(message);
   }
 
@@ -72,7 +72,7 @@ export function openSearchStream(params, handlers) {
   source.addEventListener("searchError", event => {
     source.close();
     const payload = JSON.parse(event.data);
-    handlers.onError(payload.error || "Search error.");
+    handlers.onError(payload.error || "Erro na busca.");
   });
 
   source.onerror = () => {
