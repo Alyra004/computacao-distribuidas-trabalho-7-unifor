@@ -1,0 +1,49 @@
+:root {
+  --ground: #F5F4F0;
+  --surface: #EAE7E1;
+  --sheet: #FFFFFF;
+  --rule: #D4D0C8;
+  --rule-strong: #A8A8A8;
+  --ink: #191919;
+  --ink-muted: #5C5C5C;
+  --signal: #E96A26;
+  --signal-hover: #CF5A1C;
+  --found: #2D7A4F;
+  --danger: #B83227;
+  --danger-bg: #FDF2F1;
+  --radius: 2px;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

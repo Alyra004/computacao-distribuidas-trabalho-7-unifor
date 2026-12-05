@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Search Instrument</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/canvas.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="activityDot" class="activity-dot"></span>
+      <h1>P2P Search</h1>
+      <span id="topologyBadge" class="spec-readout">Loading...</span>
+    </div>
+    <div class="topology-controls">
+      <label class="inline-field">
+        <span>Topology</span>
+        <select id="topologySelect"></select>
+      </label>
+      <button id="loadFileBtn" type="button" class="btn secondary">Load</button>
+      <button id="openCustomModalBtn" type="button" class="btn secondary">Paste / Upload</button>
+    </div>
+  </header>
+
+  <div id="topologyErrorBox" class="alert hidden"></div>
+
+  <section class="toolbar" aria-label="Search Controls">
+    <div class="toolbar-fields">
+      <label class="field">
+        <span>Origin</span>
+        <select id="originNodeSelect"></select>
+      </label>
+      <label class="field">
+        <span>Resource</span>
+        <select id="resourceSelect"></select>
+      </label>
+      <label class="field compact">
+        <span>TTL</span>
+        <input id="ttlInput" type="number" min="0" max="50" value="5">
+      </label>
+      <label class="field">
+        <span>Algorithm</span>
+        <select id="algoSelect">
+          <option value="flooding">flooding</option>
+          <option value="random_walk">random_walk</option>
+        </select>
+      </label>
+      <label class="field delay-field">
+        <span>Hop Delay <strong id="hopDelayValue" class="mono-value">300 ms</strong></span>
+        <input id="hopDelayInput" type="range" min="0" max="1000" step="50" value="300">
+      </label>
+    </div>
+    <button id="runSearchBtn" type="button" class="btn primary">Run Search</button>
+  </section>
+
+  <main class="workspace">
+    <section class="canvas-stage">
+      <canvas id="networkCanvas"></canvas>
+      <div id="nodeTooltip" class="tooltip hidden"></div>
+      <footer class="canvas-footer">
+        <div class="legend">
+          <span><i class="swatch origin"></i>Origin</span>
+          <span><i class="swatch visited"></i>Visited</span>
+          <span><i class="swatch found"></i>Found</span>
+          <span><i class="swatch offline"></i>Offline</span>
+          <span><i class="swatch query"></i>Query</span>
+          <span><i class="swatch reply"></i>Reply</span>
+        </div>
+        <span class="canvas-hint">Click node: ON / OFF &middot; Drag: move</span>
+      </footer>
+    </section>
+
+    <aside class="side-panel">
+      <section class="metrics-strip" aria-label="Search Metrics">
+        <div class="metric-cell">
+          <span class="metric-label">Status</span>
+          <strong id="metricStatus" class="metric-value">Idle</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Found At</span>
+          <strong id="metricFoundAt" class="metric-value">-</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Messages</span>
+          <strong id="metricMessages" class="metric-value">0</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Nodes</span>
+          <strong id="metricNodes" class="metric-value">0</strong>
+        </div>
+      </section>
+
+      <div class="tab-bar" role="tablist">
+        <button id="tabTraceBtn" type="button" class="tab-btn active" role="tab" aria-selected="true">Trace</button>
+        <button id="tabCompareBtn" type="button" class="tab-btn" role="tab" aria-selected="false">Compare</button>
+      </div>
+
+      <section id="traceTabPanel" class="tab-panel" role="tabpanel">
+        <div class="panel-subheader">
+          <span>Event Trace</span>
+          <button id="clearLogBtn" type="button" class="btn tiny secondary">Clear</button>
+        </div>
+        <div id="eventLog" class="event-log"></div>
+      </section>
+
+      <section id="compareTabPanel" class="tab-panel hidden" role="tabpanel">
+        <div class="compare-controls">
+          <label class="inline-field">
+            <span>Trials</span>
+            <input id="trialsInput" type="number" min="5" max="100" value="20">
+          </label>
+          <button id="compareBtn" type="button" class="btn primary">Run Comparison</button>
+        </div>
+        <canvas id="compareCanvas" width="328" height="180"></canvas>
+        <div id="compareSummary" class="compare-summary">
+          Run a comparison to measure Flooding vs. Random Walk message variance.
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="customModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Load Topology Config</h2>
+        <button id="closeCustomModalBtn" type="button" class="btn tiny secondary">Close</button>
+      </div>
+      <label class="field">
+        <span>Upload File (.cfg, .json, .yaml)</span>
+        <input id="fileUploadInput" type="file" accept=".cfg,.json,.yaml,.yml,.txt">
+      </label>
+      <label class="field">
+        <span>Configuration Text</span>
+        <textarea id="customConfigText" rows="12" spellcheck="false"></textarea>
+      </label>
+      <div id="modalErrorBox" class="alert hidden"></div>
+      <div class="modal-actions">
+        <button id="applyCustomConfigBtn" type="button" class="btn primary">Validate &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

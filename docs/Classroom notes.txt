@@ -1,0 +1,13 @@
+Notas da aula:
+[10:41, 26/11/2026] Amanda: Cada nó tem informação locais e não tem entendimento do sistema inteiro.
+Se um nó cai o resto continua
+
+Cada nó tem seu id unico ex. Ip
+
+Cada nó tem uma lista de ids dos seus vizinhos imediatos (relação bilateral)
+[11:03, 26/11/2026] Amanda: Não vai cobrar busca com cache p2p
+[11:04, 26/11/2026] Amanda: Não vai considerar recurso replicado
+[11:06, 26/11/2026] Amanda: Verificar edges para gatantir 100% de conexão, sem ilhas
+[11:07, 26/11/2026] Amanda: Sem o informed, é do cache
+[11:09, 26/11/2026] Amanda: Demonstrar o não determinismo do random walk
+[11:10, 26/11/2026] Amanda: Simular sequencialmente o paralelismo ou paralelo
