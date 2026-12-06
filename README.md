@@ -5,6 +5,7 @@ Implementação em C# (.NET 8) com threads dos algoritmos de busca **Flooding** 
 ## Pré-requisitos
 
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Python 3](https://www.python.org/downloads/) com `matplotlib` (opcional, para gerar os gráficos PNG a partir do CSV)
 
 ## Executando os Testes
 
@@ -37,13 +38,21 @@ dotnet run --project src/P2PSearch.App -- cli topologies/small-12.json n1 r19 6 
 dotnet run --project src/P2PSearch.App -- benchmark --trials 20 --output results/csvs/benchmark-results.csv
 ```
 
+Para gerar os gráficos PNG em ambiente isolado (`.venv`):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r scripts/requirements.txt
+.\.venv\Scripts\python.exe scripts/generate_charts.py
+```
+
 Os artefatos experimentais usados nos slides ficam organizados na pasta `results/`:
 - `results/csvs/benchmark-results.csv`: relatório CSV gerado pelo modo `benchmark` (pronto para importação no Google Sheets / Google Slides).
-- `results/images/`: gráficos comparativos em SVG prontos para os slides:
-  - `results/images/mensagens-flooding-vs-randomwalk.svg`
-  - `results/images/taxa-sucesso-flooding-vs-randomwalk.svg`
-  - `results/images/nos-envolvidos-flooding-vs-randomwalk.svg`
-  - `results/images/variancia-randomwalk-execucoes.svg`
+- `results/images/`: gráficos comparativos em PNG gerados automaticamente por `scripts/generate_charts.py` (prontos para inserção no Google Slides):
+  - `results/images/mensagens-flooding-vs-randomwalk.png`
+  - `results/images/taxa-sucesso-flooding-vs-randomwalk.png`
+  - `results/images/nos-envolvidos-flooding-vs-randomwalk.png`
+  - `results/images/variancia-randomwalk-execucoes.png`
 
 ### Cenários Avaliados no Benchmark
 
