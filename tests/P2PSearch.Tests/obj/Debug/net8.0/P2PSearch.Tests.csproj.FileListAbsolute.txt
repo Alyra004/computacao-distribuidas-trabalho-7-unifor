@@ -99,3 +99,4 @@ C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas
 C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\tests\P2PSearch.Tests\obj\Debug\net8.0\P2PSearch.Tests.pdb
 C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\tests\P2PSearch.Tests\obj\Debug\net8.0\P2PSearch.Tests.genruntimeconfig.cache
 C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\tests\P2PSearch.Tests\obj\Debug\net8.0\ref\P2PSearch.Tests.dll
+C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\tests\P2PSearch.Tests\obj\Debug\net8.0\P2PSearch.Tests.sourcelink.json

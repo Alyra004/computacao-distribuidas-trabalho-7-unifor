@@ -9,3 +9,4 @@ C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas
 C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\src\P2PSearch.Core\obj\Debug\net8.0\refint\P2PSearch.Core.dll
 C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\src\P2PSearch.Core\obj\Debug\net8.0\P2PSearch.Core.pdb
 C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\src\P2PSearch.Core\obj\Debug\net8.0\ref\P2PSearch.Core.dll
+C:\Users\alyra\Documents\Faculdade\sistemas distribuidos\computacao-distribuidas-trabalho-7-unifor\src\P2PSearch.Core\obj\Debug\net8.0\P2PSearch.Core.sourcelink.json

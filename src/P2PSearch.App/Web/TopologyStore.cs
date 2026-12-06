@@ -31,24 +31,28 @@ public sealed class TopologyLoadOutcome
 public sealed class TopologyStore : IDisposable
 {
     private const string FallbackTopology = """
-        num_nodes: 6
-        min_neighbors: 2
-        max_neighbors: 3
-        resources:
-            n1: r1
-            n2: r2
-            n3: r3
-            n4: r4
-            n5: r5
-            n6: r6
-        edges:
-            n1, n2
-            n2, n3
-            n3, n4
-            n4, n5
-            n5, n6
-            n6, n1
-            n1, n4
+        {
+          "num_nodes": 6,
+          "min_neighbors": 2,
+          "max_neighbors": 3,
+          "resources": {
+            "n1": ["r1"],
+            "n2": ["r2"],
+            "n3": ["r3"],
+            "n4": ["r4"],
+            "n5": ["r5"],
+            "n6": ["r6"]
+          },
+          "edges": [
+            ["n1", "n2"],
+            ["n2", "n3"],
+            ["n3", "n4"],
+            ["n4", "n5"],
+            ["n5", "n6"],
+            ["n6", "n1"],
+            ["n1", "n4"]
+          ]
+        }
         """;
 
     private readonly object syncLock = new();
@@ -72,7 +76,7 @@ public sealed class TopologyStore : IDisposable
             return Array.Empty<string>();
         }
 
-        string[] extensions = { ".cfg", ".json", ".yaml", ".yml", ".txt" };
+        string[] extensions = { ".json" };
         return Directory.GetFiles(topologiesDirectory)
             .Where(path => extensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase))
             .Select(Path.GetFileName)
@@ -168,10 +172,10 @@ public sealed class TopologyStore : IDisposable
     {
         if (topologiesDirectory is not null)
         {
-            string preferred = Path.Combine(topologiesDirectory, "small-12.cfg");
+            string preferred = Path.Combine(topologiesDirectory, "small-12.json");
             if (File.Exists(preferred))
             {
-                TopologyLoadOutcome loaded = TryLoadFromText("small-12.cfg", File.ReadAllText(preferred));
+                TopologyLoadOutcome loaded = TryLoadFromText("small-12.json", File.ReadAllText(preferred));
                 if (loaded.IsSuccess)
                 {
                     return;
@@ -179,7 +183,7 @@ public sealed class TopologyStore : IDisposable
             }
         }
 
-        TryLoadFromText("default.cfg", FallbackTopology);
+        TryLoadFromText("default.json", FallbackTopology);
     }
 
     private static TopologyStateResponse BuildStateResponse(string name, PeerNetwork network)

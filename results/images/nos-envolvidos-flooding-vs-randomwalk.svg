@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="540" fill="#F7F5F0"/>
+  <rect x="24" y="20" width="912" height="500" rx="8" fill="#FFFFFF" stroke="#D4D0C8" stroke-width="1"/>
+
+  <text x="48" y="56" font-size="22" font-weight="700" fill="#191919">Nós Envolvidos: Flooding vs. RandomWalk</text>
+  <text x="48" y="80" font-size="13" fill="#5C5C5C">Quantidade média de nós distintos visitados por busca em cada cenário</text>
+
+  <rect x="650" y="42" width="14" height="14" rx="2" fill="#E96A26"/>
+  <text x="670" y="54" font-size="13" font-weight="600" fill="#191919">Flooding</text>
+  <rect x="752" y="42" width="14" height="14" rx="2" fill="#2B5B84"/>
+  <text x="772" y="54" font-size="13" font-weight="600" fill="#191919">RandomWalk (média)</text>
+
+  <g stroke="#E6E2D8" stroke-width="1">
+    <line x1="80" y1="115" x2="920" y2="115"/>
+    <line x1="80" y1="193.75" x2="920" y2="193.75"/>
+    <line x1="80" y1="272.5" x2="920" y2="272.5"/>
+    <line x1="80" y1="351.25" x2="920" y2="351.25"/>
+  </g>
+  <line x1="80" y1="115" x2="80" y2="430" stroke="#BDB8AC" stroke-width="1.5"/>
+  <line x1="80" y1="430" x2="920" y2="430" stroke="#BDB8AC" stroke-width="1.5"/>
+
+  <g font-size="11" fill="#5C5C5C" text-anchor="end">
+    <text x="70" y="119">24</text>
+    <text x="70" y="198">18</text>
+    <text x="70" y="277">12</text>
+    <text x="70" y="355">6</text>
+    <text x="70" y="434">0</text>
+  </g>
+  <text x="26" y="272" font-size="12" font-weight="600" fill="#5C5C5C" text-anchor="middle" transform="rotate(-90 26 272)">Nós Envolvidos</text>
+
+  <g text-anchor="middle" font-size="11" font-weight="600">
+    <rect x="99.5" y="272.50" width="30" height="157.50" rx="2" fill="#E96A26"/>
+    <text x="114.5" y="266.50" fill="#C24E12">12</text>
+    <rect x="135.5" y="382.75" width="30" height="47.25" rx="2" fill="#2B5B84"/>
+    <text x="150.5" y="376.75" fill="#2B5B84">3,6</text>
+
+    <rect x="204.5" y="272.50" width="30" height="157.50" rx="2" fill="#E96A26"/>
+    <text x="219.5" y="266.50" fill="#C24E12">12</text>
+    <rect x="240.5" y="365.69" width="30" height="64.31" rx="2" fill="#2B5B84"/>
+    <text x="255.5" y="359.69" fill="#2B5B84">4,9</text>
+
+    <rect x="309.5" y="311.88" width="30" height="118.12" rx="2" fill="#E96A26"/>
+    <text x="324.5" y="305.88" fill="#C24E12">9</text>
+    <rect x="345.5" y="380.13" width="30" height="49.87" rx="2" fill="#2B5B84"/>
+    <text x="360.5" y="374.13" fill="#2B5B84">3,8</text>
+
+    <rect x="414.5" y="272.50" width="30" height="157.50" rx="2" fill="#E96A26"/>
+    <text x="429.5" y="266.50" fill="#C24E12">12</text>
+    <rect x="450.5" y="355.19" width="30" height="74.81" rx="2" fill="#2B5B84"/>
+    <text x="465.5" y="349.19" fill="#2B5B84">5,7</text>
+
+    <rect x="519.5" y="220.00" width="30" height="210.00" rx="2" fill="#E96A26"/>
+    <text x="534.5" y="214.00" fill="#C24E12">16</text>
+    <rect x="555.5" y="382.75" width="30" height="47.25" rx="2" fill="#2B5B84"/>
+    <text x="570.5" y="376.75" fill="#2B5B84">3,6</text>
+
+    <rect x="624.5" y="220.00" width="30" height="210.00" rx="2" fill="#E96A26"/>
+    <text x="639.5" y="214.00" fill="#C24E12">16</text>
+    <rect x="660.5" y="361.75" width="30" height="68.25" rx="2" fill="#2B5B84"/>
+    <text x="675.5" y="355.75" fill="#2B5B84">5,2</text>
+
+    <rect x="729.5" y="180.63" width="30" height="249.37" rx="2" fill="#E96A26"/>
+    <text x="744.5" y="174.63" fill="#C24E12">19</text>
+    <rect x="765.5" y="377.50" width="30" height="52.50" rx="2" fill="#2B5B84"/>
+    <text x="780.5" y="371.50" fill="#2B5B84">4,0</text>
+
+    <rect x="834.5" y="193.75" width="30" height="236.25" rx="2" fill="#E96A26"/>
+    <text x="849.5" y="187.75" fill="#C24E12">18</text>
+    <rect x="870.5" y="340.75" width="30" height="89.25" rx="2" fill="#2B5B84"/>
+    <text x="885.5" y="334.75" fill="#2B5B84">6,8</text>
+  </g>
+
+  <g font-size="11" fill="#191919" text-anchor="middle">
+    <text x="132.5" y="452" font-weight="600">small-12</text>
+    <text x="132.5" y="468" fill="#5C5C5C">(mid · TTL=4)</text>
+
+    <text x="237.5" y="452" font-weight="600">small-12</text>
+    <text x="237.5" y="468" fill="#5C5C5C">(far · TTL=6)</text>
+
+    <text x="342.5" y="452" font-weight="600">ring-12</text>
+    <text x="342.5" y="468" fill="#5C5C5C">(TTL=4)</text>
+
+    <text x="447.5" y="452" font-weight="600">ring-12</text>
+    <text x="447.5" y="468" fill="#5C5C5C">(TTL=12)</text>
+
+    <text x="552.5" y="452" font-weight="600">dense-16</text>
+    <text x="552.5" y="468" fill="#5C5C5C">(TTL=3)</text>
+
+    <text x="657.5" y="452" font-weight="600">dense-16</text>
+    <text x="657.5" y="468" fill="#5C5C5C">(TTL=6)</text>
+
+    <text x="762.5" y="452" font-weight="600">medium-24</text>
+    <text x="762.5" y="468" fill="#5C5C5C">(TTL=4)</text>
+
+    <text x="867.5" y="452" font-weight="600">medium-24</text>
+    <text x="867.5" y="468" fill="#5C5C5C">(TTL=10)</text>
+  </g>
+
+  <text x="48" y="502" font-size="11" fill="#7A756B">Fonte: results/csvs/benchmark-results.csv · Flooding atinge quase toda a rede enquanto RandomWalk visita um caminho único.</text>
+</svg>

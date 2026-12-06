@@ -66,14 +66,14 @@ public static class CliModeRunner
 
         var scenarios = new List<BenchmarkScenario>
         {
-            new("small-12 (mid)", Path.Combine(topologiesDirectory, "small-12.cfg"), "n1", "r12", 4, trials),
-            new("small-12 (far)", Path.Combine(topologiesDirectory, "small-12.cfg"), "n1", "r19", 6, trials),
-            new("ring-12 (short TTL)", Path.Combine(topologiesDirectory, "ring-12.cfg"), "n1", "r7", 4, trials),
-            new("ring-12 (full TTL)", Path.Combine(topologiesDirectory, "ring-12.cfg"), "n1", "r7", 12, trials),
+            new("small-12 (mid)", Path.Combine(topologiesDirectory, "small-12.json"), "n1", "r12", 4, trials),
+            new("small-12 (far)", Path.Combine(topologiesDirectory, "small-12.json"), "n1", "r19", 6, trials),
+            new("ring-12 (short TTL)", Path.Combine(topologiesDirectory, "ring-12.json"), "n1", "r7", 4, trials),
+            new("ring-12 (full TTL)", Path.Combine(topologiesDirectory, "ring-12.json"), "n1", "r7", 12, trials),
             new("dense-16 (TTL=3)", Path.Combine(topologiesDirectory, "dense-16.json"), "n1", "r24", 3, trials),
             new("dense-16 (TTL=6)", Path.Combine(topologiesDirectory, "dense-16.json"), "n1", "r24", 6, trials),
-            new("medium-24 (TTL=4)", Path.Combine(topologiesDirectory, "medium-24.yaml"), "n1", "r14", 4, trials),
-            new("medium-24 (TTL=10)", Path.Combine(topologiesDirectory, "medium-24.yaml"), "n1", "r14", 10, trials)
+            new("medium-24 (TTL=4)", Path.Combine(topologiesDirectory, "medium-24.json"), "n1", "r14", 4, trials),
+            new("medium-24 (TTL=10)", Path.Combine(topologiesDirectory, "medium-24.json"), "n1", "r14", 10, trials)
         };
 
         var runner = new BenchmarkRunner();
@@ -89,9 +89,16 @@ public static class CliModeRunner
 
         if (!string.IsNullOrWhiteSpace(outputCsvPath))
         {
+            string resolvedOutputPath = ResolveOutputPath(outputCsvPath, topologiesDirectory);
+            string? outputDirectory = Path.GetDirectoryName(resolvedOutputPath);
+            if (!string.IsNullOrEmpty(outputDirectory))
+            {
+                Directory.CreateDirectory(outputDirectory);
+            }
+
             string csv = BenchmarkReportFormatter.ToCsv(entries);
-            await File.WriteAllTextAsync(outputCsvPath, csv).ConfigureAwait(false);
-            Console.WriteLine($"CSV report written to: {Path.GetFullPath(outputCsvPath)}");
+            await File.WriteAllTextAsync(resolvedOutputPath, csv).ConfigureAwait(false);
+            Console.WriteLine($"CSV report written to: {Path.GetFullPath(resolvedOutputPath)}");
         }
 
         return 0;
@@ -115,6 +122,17 @@ public static class CliModeRunner
         }
 
         return null;
+    }
+
+    private static string ResolveOutputPath(string rawPath, string topologiesDirectory)
+    {
+        if (Path.IsPathRooted(rawPath))
+        {
+            return rawPath;
+        }
+
+        string baseDirectory = Directory.GetParent(topologiesDirectory)?.FullName ?? Directory.GetCurrentDirectory();
+        return Path.Combine(baseDirectory, rawPath);
     }
 
     private static string ResolveTopologyPath(string rawPath)
