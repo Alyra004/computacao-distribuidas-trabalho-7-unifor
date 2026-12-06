@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("P2PSearch.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+230633aaa5e6b3fb1e2846f6a2024240eec5c842")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c070acf7cd3a00cdaa7c68c463135cf376e19008")]
 [assembly: System.Reflection.AssemblyProductAttribute("P2PSearch.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("P2PSearch.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

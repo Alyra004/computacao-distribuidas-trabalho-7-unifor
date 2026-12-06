@@ -73,7 +73,9 @@ public static class CliModeRunner
             new("dense-16 (TTL=3)", Path.Combine(topologiesDirectory, "dense-16.json"), "n1", "r24", 3, trials),
             new("dense-16 (TTL=6)", Path.Combine(topologiesDirectory, "dense-16.json"), "n1", "r24", 6, trials),
             new("medium-24 (TTL=4)", Path.Combine(topologiesDirectory, "medium-24.json"), "n1", "r14", 4, trials),
-            new("medium-24 (TTL=10)", Path.Combine(topologiesDirectory, "medium-24.json"), "n1", "r14", 10, trials)
+            new("medium-24 (TTL=10)", Path.Combine(topologiesDirectory, "medium-24.json"), "n1", "r14", 10, trials),
+            new("large-100 (TTL=4)", Path.Combine(topologiesDirectory, "large-100.json"), "n1", "r58", 4, trials),
+            new("large-100 (TTL=12)", Path.Combine(topologiesDirectory, "large-100.json"), "n1", "r58", 12, trials)
         };
 
         var runner = new BenchmarkRunner();

@@ -47,7 +47,7 @@ Os artefatos experimentais usados nos slides ficam organizados na pasta `results
 
 ### Cenários Avaliados no Benchmark
 
-O comando `benchmark` executa **Flooding** (1 execução determinística por cenário) e **Random Walk** (`--trials N` execuções por cenário) nos seguintes 8 cenários:
+O comando `benchmark` executa **Flooding** (1 execução determinística por cenário) e **Random Walk** (`--trials N` execuções por cenário) nos seguintes 10 cenários:
 - `small-12 (mid)` — `small-12.json`: `n1` buscando `r12`, `TTL=4`
 - `small-12 (far)` — `small-12.json`: `n1` buscando `r19`, `TTL=6`
 - `ring-12 (short TTL)` — `ring-12.json`: `n1` buscando `r7`, `TTL=4`
@@ -56,6 +56,8 @@ O comando `benchmark` executa **Flooding** (1 execução determinística por cen
 - `dense-16 (TTL=6)` — `dense-16.json`: `n1` buscando `r24`, `TTL=6`
 - `medium-24 (TTL=4)` — `medium-24.json`: `n1` buscando `r14`, `TTL=4`
 - `medium-24 (TTL=10)` — `medium-24.json`: `n1` buscando `r14`, `TTL=10`
+- `large-100 (TTL=4)` — `large-100.json`: `n1` buscando `r58`, `TTL=4`
+- `large-100 (TTL=12)` — `large-100.json`: `n1` buscando `r58`, `TTL=12`
 
 ### Colunas do CSV (`benchmark-results.csv`)
 
